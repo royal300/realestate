@@ -12,13 +12,14 @@ export default async function Locations(props: PageProps<"/admin/locations">) {
     <>
       <PageTitle title="Locations" />
       <Notice searchParams={props.searchParams} />
-      <p className="mb-6 text-sm text-muted">Each locality gets its own page at /location/&lt;slug&gt;. Tick “Home” to show it as a homepage carousel and in the footer.</p>
+      <p className="mb-6 text-sm text-muted">Each locality gets its own page at /location/&lt;slug&gt;. Tick “Home” to show it on the homepage and in the footer. The map pin (right-click the place in Google Maps and copy the numbers) powers “Find property near you”.</p>
       <div className="card divide-y divide-charcoal/8 p-2">
         {rows.map((l) => (
           <div key={l.id} className="flex flex-wrap items-center gap-2 p-2">
             <form action={saveLocation} className="flex flex-1 flex-wrap items-center gap-2">
               <input type="hidden" name="id" value={l.id} />
               {FIELDS.map(([k, label]) => <input key={k} name={k} defaultValue={l[k]} aria-label={label} className="input w-40 py-2" />)}
+              <input name="pin" defaultValue={l.lat != null ? `${l.lat}, ${l.lng}` : ""} placeholder="Map pin: lat, lng" aria-label="Map pin (latitude, longitude)" className="input w-44 py-2" />
               <input name="sort" type="number" defaultValue={l.sort} aria-label="Sort order" className="input w-20 py-2" />
               <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" name="showOnHome" defaultChecked={l.showOnHome} className="accent-forest" /> Home</label>
               <span className="text-xs text-muted">{l._count.properties} listings · /location/{l.slug}</span>
@@ -33,6 +34,7 @@ export default async function Locations(props: PageProps<"/admin/locations">) {
       </div>
       <form action={saveLocation} className="card mt-6 flex flex-wrap items-center gap-2 p-4">
         {FIELDS.map(([k, label]) => <input key={k} name={k} placeholder={label} defaultValue={k === "state" ? "West Bengal" : ""} aria-label={label} className="input w-40 py-2" />)}
+        <input name="pin" placeholder="Map pin: lat, lng" aria-label="Map pin (latitude, longitude)" className="input w-44 py-2" />
         <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" name="showOnHome" className="accent-forest" /> Home</label>
         <SubmitButton>Add location</SubmitButton>
       </form>

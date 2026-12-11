@@ -34,7 +34,7 @@ export function SearchBox({ categories, locations }: { categories: Cat[]; locati
   }
 
   return (
-    <form onSubmit={submit} className="card mx-auto w-full max-w-5xl p-4 shadow-lift sm:p-6" role="search">
+    <form onSubmit={submit} className="mx-auto w-full max-w-5xl rounded-2xl border border-white/70 bg-white/85 p-4 shadow-lift backdrop-blur-xl sm:p-6" role="search">
       <div className="mb-4 flex gap-1 rounded-lg bg-ivory p-1 sm:inline-flex" role="tablist" aria-label="Looking for">
         {PURPOSES.map(([value, label]) => (
           <button
@@ -51,7 +51,7 @@ export function SearchBox({ categories, locations }: { categories: Cat[]; locati
           </button>
         ))}
       </div>
-      <div className={`grid gap-3 sm:grid-cols-2 ${showBeds ? "lg:grid-cols-[1.2fr_1.2fr_1fr_0.8fr_auto]" : "lg:grid-cols-[1.2fr_1.2fr_1fr_auto]"}`}>
+      <div className={`grid grid-cols-2 gap-3 ${showBeds ? "lg:grid-cols-[1.2fr_1.2fr_1fr_0.8fr_auto]" : "lg:grid-cols-[1.2fr_1.2fr_1fr_auto]"}`}>
         <div>
           <label htmlFor="sb-type" className="label">Property type</label>
           <select id="sb-type" className="input" value={type} onChange={(e) => setType(e.target.value)}>
@@ -94,7 +94,7 @@ export function SearchBox({ categories, locations }: { categories: Cat[]; locati
             </select>
           </div>
         )}
-        <button type="submit" className="btn btn-primary self-end py-3 sm:col-span-2 lg:col-span-1">
+        <button type="submit" className="btn btn-primary col-span-2 self-end py-3 lg:col-span-1">
           <Search className="size-4" /> Search
         </button>
       </div>

@@ -94,3 +94,10 @@ export function waLink(whatsapp: string, text?: string) {
   const num = whatsapp.replace(/\D/g, "");
   return `https://wa.me/${num.length === 10 ? "91" + num : num}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
+
+/** Great-circle distance in km between two [lat, lng] points (haversine). */
+export function distanceKm(a: [number, number], b: [number, number]) {
+  const r = (d: number) => (d * Math.PI) / 180;
+  const h = Math.sin(r(b[0] - a[0]) / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(r(b[1] - a[1]) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}

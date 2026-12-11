@@ -28,11 +28,11 @@ const CATEGORIES = [
 ] as const;
 
 const LOCATIONS = [
-  ["Barasat", "Barasat", "North 24 Parganas", true], ["Madhyamgram", "Madhyamgram", "North 24 Parganas", true],
-  ["New Town", "Kolkata", "North 24 Parganas", true], ["Rajarhat", "Kolkata", "North 24 Parganas", true],
-  ["Salt Lake", "Bidhannagar", "North 24 Parganas", true], ["Kolkata", "Kolkata", "Kolkata", true],
-  ["Barrackpore", "Barrackpore", "North 24 Parganas", true], ["Howrah", "Howrah", "Howrah", true],
-  ["Habra", "Habra", "North 24 Parganas", false],
+  ["Barasat", "Barasat", "North 24 Parganas", true, 22.7226, 88.4807], ["Madhyamgram", "Madhyamgram", "North 24 Parganas", true, 22.6969, 88.4524],
+  ["New Town", "Kolkata", "North 24 Parganas", true, 22.5806, 88.461], ["Rajarhat", "Kolkata", "North 24 Parganas", true, 22.6197, 88.4339],
+  ["Salt Lake", "Bidhannagar", "North 24 Parganas", true, 22.5867, 88.4171], ["Kolkata", "Kolkata", "Kolkata", true, 22.5726, 88.3639],
+  ["Barrackpore", "Barrackpore", "North 24 Parganas", true, 22.7644, 88.3776], ["Howrah", "Howrah", "Howrah", true, 22.5958, 88.2636],
+  ["Habra", "Habra", "North 24 Parganas", false, 22.8333, 88.6333],
 ] as const;
 
 const AMENITIES = [
@@ -155,8 +155,8 @@ async function main() {
     for (const [si, [name, slug, hasRooms, hasBuilding, showOnHome]] of c.subs.entries())
       await db.subcategory.upsert({ where: { slug }, update: {}, create: { name, slug, hasRooms, hasBuilding, showOnHome, sort: si, categoryId: cat.id } });
   }
-  for (const [i, [name, city, district, showOnHome]] of LOCATIONS.entries())
-    await db.location.upsert({ where: { slug: slugify(name) }, update: {}, create: { name, slug: slugify(name), city, district, showOnHome, sort: i } });
+  for (const [i, [name, city, district, showOnHome, lat, lng]] of LOCATIONS.entries())
+    await db.location.upsert({ where: { slug: slugify(name) }, update: {}, create: { name, slug: slugify(name), city, district, showOnHome, sort: i, lat, lng } });
   for (const [name, icon] of AMENITIES) await db.amenity.upsert({ where: { name }, update: {}, create: { name, icon } });
 
   const cache = new Map<Ph, Buffer>();

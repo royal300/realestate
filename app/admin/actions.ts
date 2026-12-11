@@ -314,9 +314,14 @@ export async function saveSubcategory(fd: FormData) {
 export async function saveLocation(fd: FormData) {
   const user = await requireAdmin();
   const id = intOrNull(fd, "id");
-  const parsed = z.object({ name, city: name, district: name, state: name }).safeParse({ name: str(fd, "name"), city: str(fd, "city"), district: str(fd, "district"), state: str(fd, "state") || "West Bengal" });
+  const pin = z.tuple([z.number().min(-90).max(90), z.number().min(-180).max(180)], { error: "Map pin must look like 22.7226, 88.4807" }).nullable();
+  const parsed = z.object({ name, city: name, district: name, state: name, pin }).safeParse({
+    name: str(fd, "name"), city: str(fd, "city"), district: str(fd, "district"), state: str(fd, "state") || "West Bengal",
+    pin: str(fd, "pin") ? str(fd, "pin").split(",").map(Number) : null,
+  });
   if (!parsed.success) back("/admin/locations", "error", parsed.error!.issues[0].message);
-  const data = { ...parsed.data!, showOnHome: fd.get("showOnHome") === "on", sort: intOrNull(fd, "sort") ?? 0 };
+  const { pin: ll, ...fields } = parsed.data!;
+  const data = { ...fields, lat: ll?.[0] ?? null, lng: ll?.[1] ?? null, showOnHome: fd.get("showOnHome") === "on", sort: intOrNull(fd, "sort") ?? 0 };
   const l = id
     ? await db.location.update({ where: { id }, data })
     : await db.location.create({ data: { ...data, slug: await uniqueSlug(slugify(parsed.data!.name), "location") } });

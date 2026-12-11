@@ -97,7 +97,7 @@ export async function ListingPage({
           )}
 
           {res.items.length ? (
-            <div className={view === "list" ? "space-y-5" : "grid gap-6 sm:grid-cols-2 xl:grid-cols-3"}>
+            <div className={`grid grid-cols-2 gap-3 sm:gap-6 ${view === "list" ? "sm:grid-cols-1" : "xl:grid-cols-3"}`}>
               {res.items.map((p) => <PropertyCard key={p.id} p={p} layout={view} />)}
             </div>
           ) : (
