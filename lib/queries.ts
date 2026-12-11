@@ -6,8 +6,8 @@ import { PURPOSE_FROM_SLUG } from "./format";
 export const SETTING_DEFAULTS = {
   site_name: "RASA ESTATE",
   tagline: "Homes, offices, shops and land across Kolkata and North 24 Parganas.",
-  phone: "9330833711",
-  whatsapp: "919330833711",
+  phone: "8617201731",
+  whatsapp: "918617201731",
   email: "",
   address: "",
   office_hours: "Mon – Sat, 10:00 am – 7:00 pm",
