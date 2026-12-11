@@ -159,15 +159,15 @@ export default async function Home() {
         <div className="container-x relative">
           <div className="reveal mx-auto max-w-2xl text-center">
             <p className="eyebrow">Why RASA ESTATE</p>
-            <h2 className="h-section mt-1">Property search, made straightforward</h2>
+            <h2 className="h-section mt-1">The local way to find property</h2>
           </div>
           <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-5">
             {[
-              [BadgeCheck, "Checked listing details", "Every listing is reviewed by our team before it goes live, so the information you see is clear and complete."],
-              [Layers, "Every kind of property", "Apartments, houses, villas, shops, offices, warehouses and land — for sale, rent or lease."],
-              [MapPinned, "Local market knowledge", "We work across Kolkata, New Town, Salt Lake, Barasat and the wider North 24 Parganas."],
-              [Compass, "Easy discovery", "Filter by budget, size, bedrooms, amenities and location to reach the right shortlist quickly."],
-              [Handshake, "Direct enquiry support", "Call, WhatsApp or send an enquiry — you speak directly with our property team."],
+              [BadgeCheck, "Reviewed listings", "Every property is checked by our team before it goes live, so details are clear and complete."],
+              [Layers, "Trusted local brokers", "Properties come from neighbourhood brokers and owners who know their area well."],
+              [MapPinned, "Hyper-local knowledge", "Kolkata, New Town, Salt Lake, Barasat and North 24 Parganas — we know the roads and landmarks."],
+              [Compass, "Easy search", "Filter by budget, size, bedrooms, amenities and location to reach a shortlist quickly."],
+              [Handshake, "We connect you", "Call or WhatsApp us and we put you in touch with the right broker or owner."],
             ].map(([Icon, title, text], i) => {
               const I = Icon as typeof BadgeCheck;
               return (
@@ -182,19 +182,40 @@ export default async function Home() {
         </div>
       </section>
 
+
+      <section className="container-x py-14 sm:py-20">
+        <div className="reveal mx-auto max-w-2xl text-center">
+          <p className="eyebrow">How it works</p>
+          <h2 className="h-section mt-1">From search to site visit in three steps</h2>
+        </div>
+        <ol className="mt-10 grid gap-4 sm:grid-cols-3 sm:gap-6">
+          {[
+            ["Search", "Browse local listings by area, budget and property type, or find what's near you."],
+            ["Enquire", "Call, WhatsApp or send an enquiry on any property. Our team gets back to you quickly."],
+            ["Visit", "We connect you with the listing broker or owner and arrange a site visit that suits you."],
+          ].map(([t, d], i) => (
+            <li key={t} className="reveal card relative p-6 sm:p-8">
+              <span className="font-serif text-5xl text-beige/70">0{i + 1}</span>
+              <h3 className="mt-2 text-lg font-semibold">{t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="container-x py-14">
         <div className="reveal relative overflow-hidden rounded-3xl bg-forest px-6 py-12 sm:px-12 sm:py-16">
           <div className="blob -top-24 -right-16 size-72 bg-beige/30" aria-hidden />
           <div className="blob -bottom-32 left-1/4 size-72 bg-sage/20" aria-hidden />
           <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <p className="eyebrow">Talk to our property team</p>
-              <h2 className="mt-2 font-serif text-3xl text-white sm:text-4xl">Looking for something specific? Tell us what you need.</h2>
-              <p className="mt-3 text-white/75">Share your budget and preferred area — we&apos;ll shortlist properties that fit and arrange site visits at your convenience.</p>
+              <p className="eyebrow">Brokers &amp; owners</p>
+              <h2 className="mt-2 font-serif text-3xl text-white sm:text-4xl">Have a property to rent, lease or sell? List it with us.</h2>
+              <p className="mt-3 text-white/75">Reach genuine local customers on a professional website. Our team prepares your listing and sends you the enquiries — and if you&apos;re a customer, just tell us what you need and we&apos;ll connect you with the right person.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/properties" className="btn btn-light px-6 py-3">Explore properties</Link>
-              <a href={waLink(s.whatsapp, "Hi RASA ESTATE, I'm looking for a property.")} target="_blank" rel="noopener noreferrer" className="glass btn px-6 py-3 text-white hover:bg-white/20">
+              <Link href="/contact" className="btn btn-light px-6 py-3">List your property</Link>
+              <a href={waLink(s.whatsapp, "Hi RASA ESTATE, I'd like to know more about listing / finding a property.")} target="_blank" rel="noopener noreferrer" className="glass btn px-6 py-3 text-white hover:bg-white/20">
                 <BrandIcon name="whatsapp" /> WhatsApp us
               </a>
             </div>

@@ -178,7 +178,7 @@ export function PropertyView({ p, s, related, siteUrl }: { p: FullProperty; s: S
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="card p-6">
             <h2 className="font-serif text-2xl">Interested in this property?</h2>
-            <p className="mt-1 text-sm text-muted">Speak directly with the {s.site_name} property team.</p>
+            <p className="mt-1 text-sm text-muted">Our team will connect you with the listing broker or owner and arrange a visit.</p>
             <div className="mt-5 grid grid-cols-2 gap-2">
               <a href={telLink(s.phone)} className="btn btn-primary py-3"><Phone className="size-4" /> Call now</a>
               <a href={waLink(s.whatsapp, waText)} target="_blank" rel="noopener noreferrer" className="btn bg-[#1f9d55] py-3 text-white hover:bg-[#188247]">

@@ -171,9 +171,9 @@ async function main() {
 
   if (!(await db.banner.count())) {
     const slides: [string, string, string, string, Ph][] = [
-      ["Find a Place That Feels Like Home", "Apartments, independent houses and villas across Kolkata and North 24 Parganas.", "Explore homes", "/residential", "modernDusk"],
-      ["Discover Premium Properties", "Handpicked villas and residences with the space and finish you deserve.", "View featured", "/properties?sort=featured", "villaPool"],
-      ["Your Next Investment Starts Here", "Shops, offices, commercial buildings and land in high-growth locations.", "Explore commercial", "/commercial", "tower"],
+      ["Find a Place That Feels Like Home", "Local homes from trusted neighbourhood brokers and owners across Kolkata and North 24 Parganas.", "Explore homes", "/residential", "modernDusk"],
+      ["Discover Premium Properties", "Handpicked villas and residences, listed by brokers who know the locality.", "View featured", "/properties?sort=featured", "villaPool"],
+      ["Your Next Investment Starts Here", "Shops, offices, commercial buildings and land from local brokers in growing areas.", "Explore commercial", "/commercial", "tower"],
     ];
     for (const [i, [title, subtitle, ctaLabel, ctaUrl, img]] of slides.entries())
       await db.banner.create({ data: { title, subtitle, ctaLabel, ctaUrl, image: await photo(img), sort: i } });

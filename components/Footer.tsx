@@ -30,7 +30,7 @@ export function Footer({ s, nav }: { s: Settings; nav: Nav }) {
         <div>
           <h3 className="mb-4 font-semibold">Quick links</h3>
           <ul className={col}>
-            {[["/properties", "All properties"], ["/properties/for-sale", "Buy"], ["/properties/for-rent", "Rent"], ["/properties/for-lease", "Lease"], ["/about", "About us"], ["/contact", "Contact"]].map(([h, l]) => (
+            {[["/properties", "All properties"], ["/properties/for-sale", "Buy"], ["/properties/for-rent", "Rent"], ["/properties/for-lease", "Lease"], ["/about", "About us"], ["/contact", "List your property"], ["/contact", "Contact"]].map(([h, l]) => (
               <li key={h}><Link href={h} className={link}>{l}</Link></li>
             ))}
           </ul>

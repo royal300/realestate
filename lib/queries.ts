@@ -5,19 +5,19 @@ import { PURPOSE_FROM_SLUG } from "./format";
 
 export const SETTING_DEFAULTS = {
   site_name: "RASA ESTATE",
-  tagline: "Homes, offices, shops and land across Kolkata and North 24 Parganas.",
+  tagline: "Your local property marketplace — trusted local brokers and owners, one place to find homes, shops, offices and land.",
   phone: "8617201731",
   whatsapp: "918617201731",
   email: "",
   address: "",
   office_hours: "Mon – Sat, 10:00 am – 7:00 pm",
-  facebook: "",
-  instagram: "",
+  facebook: "https://www.facebook.com/profile.php?id=61597553606631",
+  instagram: "https://www.instagram.com/rasa.real.estates/",
   youtube: "",
   linkedin: "",
-  seo_title: "RASA ESTATE — Property for Sale, Rent & Lease in Kolkata",
+  seo_title: "RASA ESTATE — Local Property Marketplace: Buy, Rent & Lease in Kolkata",
   seo_description:
-    "Explore apartments, villas, houses, shops, offices and land for sale, rent and lease in Kolkata, New Town, Salt Lake, Barasat and nearby areas.",
+    "Find apartments, houses, shops, offices and land from trusted local brokers and owners in Kolkata, New Town, Salt Lake, Barasat and North 24 Parganas. Call or WhatsApp to connect directly.",
 };
 export type Settings = typeof SETTING_DEFAULTS;
 
