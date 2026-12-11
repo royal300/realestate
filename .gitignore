@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# app
+.env
+public/uploads/
+/backups/
+Real_Estate_Marketplace_PRD.pdf
+!.env.example
+.vscode/
