@@ -19,12 +19,9 @@ const NAV = [
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="RASA ESTATE home">
-      <span className={`grid size-9 place-items-center rounded-lg font-serif text-xl ${light ? "bg-white text-forest" : "bg-forest text-white"}`}>R</span>
-      <span className={`leading-none ${light ? "text-white" : "text-charcoal"}`}>
-        <span className="block font-serif text-xl tracking-wide">RASA</span>
-        <span className={`block text-[10px] font-semibold tracking-[0.35em] ${light ? "text-beige" : "text-forest/70"}`}>ESTATE</span>
-      </span>
+    <Link href="/" aria-label="RASA Real Estate home" className={`inline-block ${light ? "rounded-xl bg-white p-2.5 shadow-lift" : ""}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo.webp" alt="RASA Real Estate" width={900} height={268} className={`w-auto ${light ? "h-12 sm:h-14" : "h-11 sm:h-14"}`} />
     </Link>
   );
 }
@@ -48,7 +45,7 @@ export function Header({ phone }: { phone: string }) {
 
   return (
     <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-card" : ""}`}>
-      <div className="container-x flex h-[72px] items-center justify-between gap-6">
+      <div className="container-x flex h-[68px] sm:h-[76px] items-center justify-between gap-6">
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {NAV.map(([href, label]) => (
@@ -74,7 +71,7 @@ export function Header({ phone }: { phone: string }) {
         </div>
       </div>
 
-      <div className={`fixed inset-x-0 top-[72px] bottom-0 bg-white transition-all duration-300 lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}>
+      <div className={`fixed inset-x-0 top-[68px] sm:top-[76px] bottom-0 bg-white transition-all duration-300 lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}>
         <nav className="container-x flex flex-col py-4" aria-label="Mobile">
           {NAV.map(([href, label]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)} className={`border-b border-charcoal/8 py-4 text-lg font-medium ${active(href) ? "text-forest" : "text-charcoal"}`}>
